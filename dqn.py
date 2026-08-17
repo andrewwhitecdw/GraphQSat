@@ -115,6 +115,10 @@ if __name__ == "__main__":
         # swap the args
         args = train_status["args"]
 
+        writer = SummaryWriter(logdir=args.logdir)
+
+        writer = SummaryWriter(logdir=args.logdir)
+
         # load the model
         net = SatModel.load_from_yaml(os.path.join(args.logdir, "model.yaml")).to(
             args.device
