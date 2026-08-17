@@ -76,7 +76,7 @@ def save_training_state(
 def get_annealed_eps(n_trans, args):
     if n_trans < args.init_exploration_steps:
         return args.eps_init
-    if n_trans > args.eps_decay_steps:
+    if n_trans > args.init_exploration_steps + args.eps_decay_steps:
         return args.eps_final
     else:
         assert n_trans - args.init_exploration_steps >= 0
