@@ -47,8 +47,14 @@ class ReplayGraphBuffer:
 
     def sample(self, batch_size):
         # to be able to grab the next, we use -1
-        curr_size = self.ctr - 1 if not self.full else self.size - 1
-        idx = np.random.choice(range(0, curr_size), batch_size)
+        if not self.full:
+            idx = np.random.choice(self.ctr - 1, batch_size)
+        else:
+            # exclude the most recent entry whose next state is not yet written
+            n = self.size
+            invalid = (self.ctr - 1) % n
+            raw = np.random.choice(n - 1, batch_size)
+            idx = raw + (raw >= invalid).astype(int)
         return (
             self.batch(self.observations[idx]),
             self.actions[idx].to(self.device),
